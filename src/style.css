@@ -1,0 +1,12 @@
+@import './base.css';
+@import './map.css';
+@import './pages.css';
+@import './responsive.css';
+@media (max-width: 420px) {
+  .legend {
+    gap: 4px;
+  }
+  .legend.expanded button {
+    padding-right: 5px;
+  }
+}
