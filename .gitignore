@@ -1,0 +1,10 @@
+node_modules/
+dist/
+target/
+*.local
+*.log
+.DS_Store
+.env
+.env.*
+*.geojson
+*.csv

@@ -1,0 +1,18 @@
+[package]
+name = "coolparcel-kernel"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.90"
+description = "Time and shade constrained routes, capacity assignment and robust facility placement"
+license = "MIT"
+
+[lib]
+path = "kernel/lib.rs"
+crate-type = ["cdylib", "rlib"]
+
+[profile.release]
+lto = true
+opt-level = 3
+panic = "abort"
+codegen-units = 1
+strip = "symbols"
