@@ -1,0 +1,25 @@
+name: Publish verified coolparcel source series
+on: workflow_dispatch
+permissions: {}
+jobs:
+  publish:
+    if: github.repository == 'Lihuad421/coolparcel' && github.ref == 'refs/heads/main' && github.actor == 'Lihuad421'
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Check the original patch and resulting index before publishing
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo '8aa4073117d02a4aaa9b5d8184bf397f612c319f8bbd5f028ea16f3ef95a41d8  initial.patch' | sha256sum --check
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git am --whitespace=nowarn initial.patch
+          git rm -- initial.patch
+          index=$(git ls-files --stage -- . ':(exclude).github/workflows/verify.yml' | sha256sum | cut -d ' ' -f 1)
+          test "$index" = '8003d9b7356bc805ef8258e681c85cd7fa7329c654e0cd12db793d277fe64720'
+          git commit -m 'Retire the transport patch after verifying every project file'
+          git push origin HEAD:refs/heads/main
